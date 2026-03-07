@@ -1,70 +1,113 @@
-# Getting Started with Create React App
+📰 React News App – Real-Time News Web Application ✨
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+React News App is a modern real-time news web application built using React.js.  
+The application fetches live news headlines from NewsAPI and displays them in a clean, responsive interface with infinite scrolling, category filtering, and dynamic content loading.
 
-## Available Scripts
+Users can browse news from multiple categories like Technology, Business, Sports, Health, Science, and Entertainment with real-time updates.
 
-In the project directory, you can run:
+📸 Application Preview
 
-### `npm start`
+![React News App](./images/NewsFrontpage.png)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+🚀 Features
+🔹 Real-time news headlines from NewsAPI  
+🔹 Category-based news filtering (Technology, Business, Sports, etc.)  
+🔹 Infinite Scroll for continuous news loading  
+🔹 Top loading progress bar for better user experience  
+🔹 Default image handling when news images are unavailable  
+🔹 Responsive news card layout using Bootstrap  
+🔹 Dynamic news source badges (CNN, BBC, etc.)  
+🔹 Clean and modern user interface  
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+🖥️ Tech Stack
 
-### `npm test`
+Frontend  
+🔹 React.js  
+🔹 JavaScript (ES6+)  
+🔹 HTML5  
+🔹 CSS3  
+🔹 Bootstrap  
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Libraries  
+🔹 React Router DOM  
+🔹 React Infinite Scroll Component  
+🔹 React Top Loading Bar  
 
-### `npm run build`
+API  
+🔹 NewsAPI (Live news data)
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+📂 Project Structure
+```
+React-News-App/
+│
+├── public/
+│
+├── src/
+│   ├── Components/
+│   │   ├── NavBar.js
+│   │   ├── News.js
+│   │   └── NewsItem.js
+│   │
+│   ├── App.js
+│   ├── App.css
+│   └── index.js
+│
+├── images/
+│   └── NewsFrontpage.png
+│
+├── package.json
+└── README.md
+```
+⚙️ Application Workflow
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+User opens website  
+↓  
+Selects news category  
+↓  
+Application fetches live news from NewsAPI  
+↓  
+News displayed as cards  
+↓  
+User scrolls down  
+↓  
+Infinite Scroll loads more news  
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+🎯 Key Learning Highlights
+🔹 React Functional Components & Hooks  
+🔹 React Router for navigation  
+🔹 API Integration using Fetch & Async/Await  
+🔹 Infinite Scrolling implementation  
+🔹 State management using useState  
+🔹 Lifecycle replacement using useEffect  
+🔹 Dynamic UI rendering in React  
 
-### `npm run eject`
+💡 Why I Built This Project
+I developed this project to strengthen my understanding of React.js, API integration, and modern frontend development. This project helped me gain practical experience in asynchronous programming, component-based architecture, and building responsive web applications.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+⚙️ Setup Instructions
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+1️⃣ Clone Repository
+```
+git clone https://github.com/your-username/react-news-app.git
+```
+2️⃣ Open Folder in VS Code
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+3️⃣ Install Dependencies
+```
+npm install
+```
+4️⃣ Run the Application
+```
+npm start
+```
+Application runs at:
+```
+http://localhost:3000
+```
+👨‍💻 Author
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Pinku Prusty ✨  
+Java Developer  
 
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+🔗 LinkedIn: https://www.linkedin.com/in/pinkuna-prusty-55b487273/  
+📧 Email: pinkunaprusty108@gmail.com
