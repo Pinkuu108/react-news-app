@@ -1,146 +1,108 @@
-import React, { Component } from 'react'
+import React, { useEffect, useState } from 'react'
 import NewsItem from './NewsItem'
-import PropTypes from 'prop-types'
+import InfiniteScroll from "react-infinite-scroll-component";
 
-export class News extends Component {
+const News = (props) => {
 
-  static defaultProps = {
-    country: 'us',
-    category: 'general'
-}
-  static propTypes = {
-    country: PropTypes.string,
-    category: PropTypes.string
-  }
+  const [articles, setArticles] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [page, setPage] = useState(1)
+  const [totalResults, setTotalResults] = useState(0)
 
-  constructor(props) {
-    super(props)
+  // this replaces componentDidMount
+  useEffect(() => {
+    updateNews()
+    // eslint-disable-next-line
+  }, [])
 
-    this.state = {
-      articles: [],
-      loading: true,
-      page: 1
-    }
-  }
+  const updateNews = async () => {
 
-  async componentDidMount() {
+    props.setProgress(10)
 
-    let url = `https://newsapi.org/v2/top-headlines?country=${this.props.country}&category=${this.props.category}&page=${this.state.page}&pageSize=9&apiKey=45636028bf7d4779bc3241d97006c329`
+    let url = `https://newsapi.org/v2/top-headlines?country=${props.country}&category=${props.category}&page=1&pageSize=${props.pageSize}&apiKey=${props.apiKey}`
+
+    props.setProgress(30)
 
     let data = await fetch(url)
+
+    props.setProgress(60)
+
     let parsedData = await data.json()
 
-    this.setState({
-      articles: parsedData.articles,
-      loading: false
-    })
+    props.setProgress(90)
 
+    setArticles(parsedData.articles || [])
+    setTotalResults(parsedData.totalResults)
+    setLoading(false)
+
+    props.setProgress(100)
   }
 
-  handlePreClick = async () => {
+  const fetchMoreData = async () => {
 
-    if (this.state.page <= 1) return
+    props.setProgress(30)
 
-    this.setState({ loading: true })
+    let nextPage = page + 1
+    setPage(nextPage)
 
-    let url = `https://newsapi.org/v2/top-headlines?country=${this.props.country}&category=${this.props.category}&page=${this.state.page - 1}&pageSize=9&apiKey=45636028bf7d4779bc3241d97006c329`
+    let url = `https://newsapi.org/v2/top-headlines?country=${props.country}&category=${props.category}&page=${nextPage}&pageSize=${props.pageSize}&apiKey=${props.apiKey}`
 
     let data = await fetch(url)
+
+    props.setProgress(60)
+
     let parsedData = await data.json()
 
-    this.setState({
-      page: this.state.page - 1,
-      articles: parsedData.articles,
-      loading: false
-    })
+    setArticles(articles.concat(parsedData.articles || []))
+    setTotalResults(parsedData.totalResults)
+
+    props.setProgress(100)
   }
 
-  handleNextClick = async () => {
+  return (
 
-    this.setState({ loading: true })
+    <div className="container my-3">
 
-    let url = `https://newsapi.org/v2/top-headlines?country=${this.props.country}&category=${this.props.category}&page=${this.state.page + 1}&pageSize=9&apiKey=45636028bf7d4779bc3241d97006c329`
+      <h2 className="text-center">
+        NewsPinku - {props.category} Headlines
+      </h2>
 
-    let data = await fetch(url)
-    let parsedData = await data.json()
-
-    if (parsedData.articles.length === 0) {
-      this.setState({ loading: false })
-      return
-    }
-
-    this.setState({
-      page: this.state.page + 1,
-      articles: parsedData.articles,
-      loading: false
-    })
-  }
-
-  render() {
-
-    return (
-      <div className='container my-3'>
-
-        <h2 className="text-center">
-          NewsPinku - {this.props.category.charAt(0).toUpperCase() + this.props.category.slice(1)} Headlines
-        </h2>
-
-        {this.state.loading && 
-          <h4 className="text-center my-4">Loading News...</h4>
-        }
-
-        {!this.state.loading && this.state.articles.length === 0 &&
-          <h4 className="text-center my-5">No more news available</h4>
-        }
+      <InfiniteScroll
+        dataLength={articles.length}
+        next={fetchMoreData}
+        hasMore={articles.length !== totalResults}
+        loader={<h4 className="text-center">Loading more news...</h4>}
+      >
 
         <div className="row">
 
-          {this.state.articles.map((element) => {
+          {articles.map((element) => {
 
             return (
+
               <div className="col-md-4" key={element.url}>
 
                 <NewsItem
-                  title={element.title ? element.title.slice(0, 45) : ""}
-                  description={element.description ? element.description.slice(0, 88) : ""}
-                  imgUrl={element.urlToImage}
+                  title={element.title}
+                  description={element.description}
+                  imgUrl={element.urlToImage ? element.urlToImage : "https://images.unsplash.com/photo-1504711434969-e33886168f5c"}
                   newsUrl={element.url}
-                  author={element.author}
-                  date={element.publishedAt}
                   source={element.source.name}
                 />
 
               </div>
+
             )
 
           })}
 
         </div>
 
-        <div className="container d-flex justify-content-between my-4">
+      </InfiniteScroll>
 
-          <button
-            disabled={this.state.page <= 1}
-            type="button"
-            className="btn btn-dark"
-            onClick={this.handlePreClick}
-          >
-            &laquo; Previous
-          </button>
+    </div>
 
-          <button
-            type="button"
-            className="btn btn-dark"
-            onClick={this.handleNextClick}
-          >
-            Next &raquo;
-          </button>
-
-        </div>
-
-      </div>
-    )
-  }
+  )
 }
 
 export default News
