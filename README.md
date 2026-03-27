@@ -3,7 +3,6 @@
 <p align="center">
 A modern real-time news web application built with <b>React.js</b> that fetches live headlines using the NewsAPI.
 </p>
-
 <p align="center">
 
 <img src="https://img.shields.io/badge/React-18-blue?logo=react">
